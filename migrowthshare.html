@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiGrowth™ w/ Shopify — MTN Haus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+/* ============================================================
+   MTN Haus — MiGrowth™ page styles
+   Dark navy + warm black, orange accent, mono eyebrows,
+   big grotesque headlines.
+   ============================================================ */
+
+:root {
+  --orange: #F4581C;
+  --orange-bright: #FF6A2B;
+  --navy-0: #0A0F1A;
+  --navy-1: #0E1626;
+  --warm-0: #131009;
+  --warm-1: #1A140E;
+  --ink: #FFFFFF;
+  --body: #B9BFC8;
+  --body-dim: #8C93A0;
+  --mono-dim: #9AA3AD;
+  --hairline: rgba(255, 255, 255, 0.12);
+  --sans: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --maxw: 1440px;
+  --pad: clamp(24px, 5vw, 96px);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--navy-0);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+/* ---------- Type ---------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--orange);
+  flex: none;
+}
+
+h1, h2 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(52px, 6.4vw, 104px); }
+h2 { font-size: clamp(40px, 4.6vw, 72px); }
+
+.lede {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--body);
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+
+.mono-cap {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 2;
+  color: var(--mono-dim);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 500;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  border: 1px solid var(--orange);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.btn:hover { background: var(--orange-bright); border-color: var(--orange-bright); }
+.btn .arr { transition: transform 0.2s ease; }
+.btn:hover .arr { transform: translateX(3px); }
+
+.btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+.btn--ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.5); }
+
+/* ---------- Nav ---------- */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(10, 12, 16, 0.55);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 72px;
+}
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.01em;
+}
+.logo small {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.52em;
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.92);
+}
+.nav-links a:hover { color: #fff; }
+.nav-links .nav-box {
+  padding: 7px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.nav-links .nav-active { color: var(--orange); }
+.nav .btn { padding: 11px 22px; font-size: 15px; }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to bottom, rgba(10, 15, 26, 0.55) 0%, rgba(10, 15, 26, 0.45) 40%, rgba(10, 15, 26, 0.95) 100%),
+    linear-gradient(100deg, rgba(10, 15, 26, 0.92) 0%, rgba(10, 15, 26, 0.65) 45%, rgba(10, 15, 26, 0.2) 75%),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=80");
+  background-size: cover;
+  background-position: center 30%;
+}
+.hero-inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 48px;
+  padding-top: 180px;
+  padding-bottom: clamp(56px, 8vh, 110px);
+}
+.hero h1 { margin: 24px 0 28px; max-width: 14ch; }
+.hero .lede { margin-bottom: 36px; }
+.hero-meta {
+  justify-self: end;
+  text-align: left;
+  padding-bottom: 8px;
+}
+
+/* ---------- Marquee ---------- */
+
+.marquee {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  background: rgba(10, 12, 16, 0.9);
+  overflow: hidden;
+  padding: 18px 0;
+}
+.marquee-track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 28px;
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+}
+.marquee-item::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; flex-wrap: wrap; }
+}
+
+/* ---------- Sections ---------- */
+
+.sec { padding: clamp(88px, 11vw, 160px) 0; }
+.sec--navy { background: linear-gradient(180deg, var(--navy-1) 0%, var(--navy-0) 100%); }
+.sec--warm { background: linear-gradient(180deg, var(--warm-1) 0%, var(--warm-0) 100%); }
+
+.sec-head { margin-bottom: clamp(44px, 5vw, 72px); }
+.sec-head h2 { margin-top: 22px; max-width: 18ch; }
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 96px);
+  align-items: start;
+}
+.split .lede + .lede { margin-top: 22px; }
+.split h2 { margin-top: 22px; }
+
+.kicker {
+  font-size: clamp(22px, 2vw, 30px);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--body);
+  letter-spacing: -0.01em;
+  margin-top: clamp(48px, 5vw, 80px);
+}
+
+/* ---------- Phases ---------- */
+
+.phases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--hairline);
+  margin-top: clamp(44px, 5vw, 72px);
+}
+.phase {
+  padding: 44px 48px 52px 0;
+  border-right: 1px solid var(--hairline);
+}
+.phase:last-child { border-right: 0; padding-right: 0; padding-left: 48px; }
+.phase .mono-cap { color: var(--orange); letter-spacing: 0.16em; text-transform: uppercase; }
+.phase h3 {
+  font-size: clamp(30px, 2.6vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 14px 0 6px;
+}
+.phase .phase-when {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--mono-dim);
+  margin-bottom: 20px;
+}
+.phase p { font-size: 17px; line-height: 1.65; color: var(--body); text-wrap: pretty; }
+.phase p + p { margin-top: 14px; }
+.phase p strong { color: #fff; font-weight: 600; }
+
+.timeline {
+  margin-top: clamp(48px, 5vw, 72px);
+}
+.timeline-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+.timeline-bar .t-migrate { width: 22%; background: var(--orange); }
+.timeline-bar .t-grow { flex: 1; background: rgba(244, 88, 28, 0.32); }
+.timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--mono-dim);
+  text-transform: uppercase;
+}
+
+/* ---------- Terms / pricing ---------- */
+
+.terms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.term-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.025);
+  padding: 44px 40px;
+  position: relative;
+}
+.term-card--featured {
+  border-color: var(--orange);
+  background: rgba(244, 88, 28, 0.06);
+}
+.term-badge {
+  position: absolute;
+  top: -13px;
+  left: 40px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: var(--orange);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.term-card h3 {
+  font-size: clamp(28px, 2.4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.term-card .term-tag {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--mono-dim);
+  margin: 8px 0 24px;
+}
+.term-card .term-desc {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body);
+  margin-bottom: 28px;
+  text-wrap: pretty;
+}
+.term-list { border-top: 1px solid var(--hairline); margin-bottom: 32px; }
+.term-list li {
+  display: flex;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 15.5px;
+  color: var(--body);
+  line-height: 1.5;
+}
+.term-list li::before { content: "+"; color: var(--orange); font-weight: 600; flex: none; }
+
+.term-price { margin-top: auto; }
+.price-anchor {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--body-dim);
+  text-decoration: line-through;
+  text-decoration-color: rgba(244, 88, 28, 0.7);
+  margin-bottom: 6px;
+}
+.price-figure {
+  font-size: clamp(34px, 3vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.price-figure small {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--body-dim);
+  letter-spacing: 0;
+  margin-left: 6px;
+}
+.price-note {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--mono-dim);
+  margin-top: 8px;
+}
+.pricing-foot {
+  margin-top: 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--body-dim);
+}
+
+/* ---------- Math ---------- */
+
+.math-strip {
+  margin-top: clamp(48px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--hairline);
+}
+.math-cell { padding: 36px 40px; }
+.math-cell + .math-cell { border-left: 1px solid var(--hairline); }
+.math-cell .mono-cap { text-transform: uppercase; letter-spacing: 0.14em; }
+.math-cell h4 { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; margin: 12px 0 10px; }
+.math-cell p { font-size: 15.5px; line-height: 1.6; color: var(--body); text-wrap: pretty; }
+.math-cell--mi { background: rgba(244, 88, 28, 0.06); }
+.math-cell--mi .mono-cap { color: var(--orange); }
+
+/* ---------- Proof ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  margin: clamp(44px, 5vw, 72px) 0;
+}
+.stat {
+  padding: 36px 32px 36px 0;
+  border-right: 1px solid var(--hairline);
+}
+.stat:last-child { border-right: 0; }
+.stat + .stat { padding-left: 32px; }
+.stat b {
+  display: block;
+  font-size: clamp(40px, 3.6vw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.stat span {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--mono-dim);
+}
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.case {
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.case-img {
+  aspect-ratio: 16 / 10;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.85);
+}
+.case-body { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.case-body h4 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.case-body p { font-size: 15px; line-height: 1.55; color: var(--body); flex: 1; text-wrap: pretty; }
+.case-body .mono-cap { font-size: 12.5px; color: var(--orange); }
+
+.proof-coda {
+  margin-top: clamp(44px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 96px);
+}
+.proof-coda p { font-size: 17px; line-height: 1.65; color: var(--body); text-wrap: pretty; }
+.proof-coda p strong { color: #fff; font-weight: 600; }
+
+/* ---------- Fit ---------- */
+
+.fit-list {
+  border-top: 1px solid var(--hairline);
+  margin-top: clamp(44px, 5vw, 64px);
+}
+.fit-list li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 28px;
+  align-items: baseline;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: clamp(19px, 1.6vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  color: #E7EAEE;
+  text-wrap: pretty;
+}
+.fit-list li .fit-n {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--orange);
+}
+
+/* ---------- FAQ ---------- */
+
+.faq { border-top: 1px solid var(--hairline); margin-top: clamp(44px, 5vw, 64px); }
+.faq details { border-bottom: 1px solid var(--hairline); }
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 0;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--orange);
+  flex: none;
+  transition: transform 0.2s ease;
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p {
+  padding: 0 0 28px;
+  max-width: 70ch;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+/* ---------- Close ---------- */
+
+.close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 96px);
+  align-items: start;
+}
+.close-grid h2 { margin: 22px 0 26px; }
+.close-grid .lede { margin-bottom: 36px; }
+.close-table {
+  border-top: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.close-table > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.close-table > div span:first-child { color: var(--mono-dim); }
+.close-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 32px;
+}
+.close-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--body);
+}
+.close-badges span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  border-top: 1px solid var(--hairline);
+  background: #0A0C10;
+  padding: 56px 0;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.footer-links { display: flex; gap: 28px; font-size: 15px; color: var(--body); }
+.footer-links a:hover { color: #fff; }
+.footer .mono-cap { font-size: 12px; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 980px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-meta { justify-self: start; }
+  .split, .close-grid, .proof-coda { grid-template-columns: 1fr; }
+  .phases { grid-template-columns: 1fr; }
+  .phase { border-right: 0; border-bottom: 1px solid var(--hairline); padding: 36px 0; }
+  .phase:last-child { border-bottom: 0; padding-left: 0; }
+  .terms-grid, .cases, .math-strip { grid-template-columns: 1fr; }
+  .math-cell + .math-cell { border-left: 0; border-top: 1px solid var(--hairline); }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--hairline); }
+  .stat:nth-child(3) { padding-left: 0; }
+  .nav-links { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="/">MTN<small>HAUS</small></a>
+    <nav class="nav-links">
+      <a class="nav-box" href="#">MTN x Shop Whitepaper</a>
+      <a href="#">work</a>
+      <a href="#">services</a>
+      <a class="nav-active" href="#">migrowth</a>
+      <a href="#">about</a>
+    </nav>
+    <a class="btn" href="#close">start a project <span class="arr">→</span></a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">Migrate. Then grow. One term.</span>
+      <h1>MiGrowth™ w/&nbsp;Shopify.</h1>
+      <p class="lede">Migration and growth on a single 12 or 18-month commitment. The team that rebuilds your store is the team that grows it. One blended monthly number instead of a six-figure build and a separate retainer you have to fight for later.</p>
+      <a class="btn" href="#close">start the conversation <span class="arr">→</span></a>
+    </div>
+    <div class="hero-meta">
+      <p class="mono-cap">Shopify &amp; Shopify Plus<br>12 or 18-month term<br>One blended monthly number<br>Zero SEO drop</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Shopify Premier Partner</span>
+    <span class="marquee-item">+34% avg. CVR post-launch</span>
+    <span class="marquee-item">80+ stores launched</span>
+    <span class="marquee-item">$1B+ GMV driven</span>
+    <span class="marquee-item">92% client retention</span>
+    <span class="marquee-item">Senior engineers only</span>
+    <span class="marquee-item">Shopify Premier Partner</span>
+    <span class="marquee-item">+34% avg. CVR post-launch</span>
+    <span class="marquee-item">80+ stores launched</span>
+    <span class="marquee-item">$1B+ GMV driven</span>
+    <span class="marquee-item">92% client retention</span>
+    <span class="marquee-item">Senior engineers only</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- THE PROBLEM -->
+  <section class="sec sec--navy" id="sec-problem">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Why most migrations underperform</span>
+          <h2>The migration was never the&nbsp;point.</h2>
+        </div>
+        <div>
+          <p class="lede">Most agencies sell you the replatform, ship it, and hand back the keys. The invoice clears the day the store goes live, which is the exact day the actual work starts. Then growth becomes a second negotiation, a second budget cycle, a second team that did not build the thing they are now asked to improve.</p>
+          <p class="lede">That gap is where revenue leaks. New platform, same flat curve, nobody on the hook for what happens after launch.</p>
+          <p class="lede">MiGrowth closes the gap by removing it. Migration and growth are one engagement, one team, one term. We do not get paid to ship and leave. We get paid to ship and grow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="sec sec--warm" id="sec-how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Two phases, one commitment</span>
+        <h2>Build it right, then compound&nbsp;it.</h2>
+      </div>
+      <div class="phases">
+        <div class="phase">
+          <span class="mono-cap">Phase 01 / Migrate</span>
+          <h3>The full MTN Haus build.</h3>
+          <p class="phase-when">Weeks 1 to 14</p>
+          <p>Platform migration onto Shopify or Shopify Plus with <strong>zero SEO drop</strong>, your data intact, and a launch date you control. Magento, BigCommerce, WooCommerce, Salesforce Commerce Cloud. Discover, Design, Build, Launch. Weekly demos from week one, a senior lead in every standup.</p>
+          <p><strong>You launch on a store that was built to be grown, not just shipped.</strong></p>
+        </div>
+        <div class="phase">
+          <span class="mono-cap">Phase 02 / Grow</span>
+          <h3>Test, learn, ship.</h3>
+          <p class="phase-when">Launch through end of term</p>
+          <p>CRO, new modules, seasonal launches, channel expansion, and quarterly reviews against your KPIs. <strong>A measurably better store every month</strong>, run by the people who know its codebase better than anyone alive.</p>
+        </div>
+      </div>
+      <div class="timeline" aria-hidden="true">
+        <div class="timeline-bar"><span class="t-migrate"></span><span class="t-grow"></span></div>
+        <div class="timeline-labels"><span>Week 1</span><span>Launch · Week 14</span><span>End of term</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE TERMS -->
+  <section class="sec sec--navy" id="sec-terms">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Choose your runway</span>
+        <h2>Twelve months or&nbsp;eighteen.</h2>
+        <p class="lede" style="margin-top: 26px;">The migration cost is the same. The difference is how much growth runway you buy, and how efficient the monthly number gets.</p>
+      </div>
+      <div class="terms-grid">
+        <div class="term-card">
+          <h3>MiGrowth 12</h3>
+          <p class="term-tag">12-month term · ~9 months of growth</p>
+          <p class="term-desc">Migration up front. Roughly nine months of growth after launch. The right call for brands that want the replatform de-risked and a strong first year on the new stack.</p>
+          <ul class="term-list">
+            <li>Full migration build, weeks 1 to 14</li>
+            <li>Growth retainer through month 12</li>
+            <li>Quarterly KPI review</li>
+          </ul>
+          <div class="term-price">
+            <p class="price-anchor">à la carte: $26,800/mo equiv.</p>
+            <p class="price-figure">$21,500<small>/mo blended*</small></p>
+          </div>
+        </div>
+        <div class="term-card term-card--featured">
+          <span class="term-badge">Best blended rate</span>
+          <h3>MiGrowth 18</h3>
+          <p class="term-tag">18-month term · ~15 months of growth</p>
+          <p class="term-desc">Same migration. A longer growth horizon and a deeper roadmap. The best blended economics we offer, built for brands treating the storefront as a multi-year compounding asset.</p>
+          <ul class="term-list">
+            <li>Everything in MiGrowth 12</li>
+            <li>Six additional months of growth runway</li>
+            <li>Annual roadmap, not just quarterly</li>
+            <li>Priority on new module and proprietary tooling rollouts (Snack Clock™, AI orchestration)</li>
+          </ul>
+          <div class="term-price">
+            <p class="price-anchor">à la carte: $24,300/mo equiv.</p>
+            <p class="price-figure">$17,900<small>/mo blended*</small></p>
+          </div>
+        </div>
+      </div>
+      <p class="pricing-foot">* Placeholder figures, pending final pricing.</p>
+    </div>
+  </section>
+
+  <!-- THE MATH -->
+  <section class="sec sec--warm" id="sec-math">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Why it costs less to do it together</span>
+          <h2>Cheaper, and not by&nbsp;accident.</h2>
+        </div>
+        <div>
+          <p class="lede">Buy a migration and a growth retainer separately and you pay twice for the same context. One team learns your business to build the store. Another learns it again to grow it. You fund the ramp twice.</p>
+          <p class="lede">MiGrowth prices out the redundancy. One team, one onboarding, one source of truth. The build informs the growth roadmap from day one because the people writing the roadmap wrote the code.</p>
+          <p class="lede">For finance, it converts a lumpy six-figure capex hit plus an uncertain future retainer into one predictable monthly line for the full term. Easier to forecast, easier to approve, easier to defend.</p>
+        </div>
+      </div>
+      <div class="math-strip">
+        <div class="math-cell">
+          <span class="mono-cap">À la carte</span>
+          <h4>Two contracts, two ramps</h4>
+          <p>Six-figure build invoice, then a separate retainer negotiation with a team that has to relearn your business from zero.</p>
+        </div>
+        <div class="math-cell math-cell--mi">
+          <span class="mono-cap">MiGrowth</span>
+          <h4>One contract, one ramp</h4>
+          <p>One predictable monthly line for the full term. The growth roadmap is written by the people who wrote the code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="sec sec--navy" id="sec-proof">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Nine years deciding what we are good at</span>
+        <h2>Built by the team that does not&nbsp;leave.</h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>$1.0B+</b><span>GMV driven</span></div>
+        <div class="stat"><b>80+</b><span>Stores launched</span></div>
+        <div class="stat"><b>92%</b><span>Client retention</span></div>
+        <div class="stat"><b>9yr</b><span>Avg. senior tenure</span></div>
+      </div>
+      <div class="cases">
+        <div class="case">
+          <div class="case-img" style="background-image: url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="case-body">
+            <h4>Bandit Running</h4>
+            <p>Members-first commerce on Shopify Plus, with custom subscription and merch logic.</p>
+            <p class="mono-cap">+34% CVR · +62% AOV · 11-week build</p>
+          </div>
+        </div>
+        <div class="case">
+          <div class="case-img" style="background-image: url('https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="case-body">
+            <h4>Georgetown Cupcake</h4>
+            <p>A bakery institution, replatformed for national shipping and same-day pickup.</p>
+            <p class="mono-cap">+72% conversion at launch</p>
+          </div>
+        </div>
+        <div class="case">
+          <div class="case-img" style="background-image: url('https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="case-body">
+            <h4>Powder Mountain</h4>
+            <p>Ski now, pay later, on Shopify Plus. Ten-week migration with rankings intact.</p>
+            <p class="mono-cap">Zero SEO drop · 10-week migration</p>
+          </div>
+        </div>
+      </div>
+      <div class="proof-coda">
+        <p>Most of our work comes from brands we have already shipped for. MiGrowth is that pattern written into the contract. <strong>The lead who pitched you is the lead in your standup</strong>, every week, every sprint, for the full term.</p>
+        <p><strong>+34% average post-launch conversion lift. Zero SEO ranking drop on migration.</strong> That is the Phase 01 baseline. Phase 02 is where it compounds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="sec sec--warm" id="sec-fit">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The fit</span>
+        <h2>For brands that treat the storefront like the&nbsp;product.</h2>
+      </div>
+      <ul class="fit-list">
+        <li><span class="fit-n">01</span><span>You are on Magento, BigCommerce, WooCommerce, or Salesforce Commerce Cloud and the platform is now the ceiling on your growth.</span></li>
+        <li><span class="fit-n">02</span><span>You have launched a replatform before and watched it flatline because nobody owned what came after.</span></li>
+        <li><span class="fit-n">03</span><span>Your CFO wants the spend predictable and the vendor count low.</span></li>
+        <li><span class="fit-n">04</span><span>You are serious about growing the store for years, not just relaunching it once.</span></li>
+      </ul>
+      <p class="kicker">If the storefront is the easy part of your business, this is the engagement built for the rest of it.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec sec--navy" id="sec-faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The questions that come up in every CFO conversation</span>
+        <h2>Asked, answered.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is the migration cheaper than buying it standalone?</summary>
+          <p>The migration is priced the same. The savings come from the growth phase, where you are not paying a second team to relearn your business. Over the full term, MiGrowth lands below the à la carte total of an equivalent build plus retainer.</p>
+        </details>
+        <details>
+          <summary>What if we want out after launch?</summary>
+          <p>The term is the commitment. It is what lets us price the build and the growth as one number. We will talk through term flexibility on the intro call, but the economics depend on the runway.</p>
+        </details>
+        <details>
+          <summary>Who actually does the work?</summary>
+          <p>Senior engineers only. The same team across both phases. No handoff to a junior pod after launch, which is the failure mode MiGrowth exists to kill.</p>
+        </details>
+        <details>
+          <summary>12 or 18 months — which?</summary>
+          <p>Eighteen if you are building a multi-year asset and want the best blended rate. Twelve if you want a strong first year on the new stack with the option to extend.</p>
+        </details>
+        <details>
+          <summary>Does this include your proprietary tooling?</summary>
+          <p>Snack Clock™ and AI orchestration are scoped per brand. MiGrowth 18 gets priority on rollouts. We will tell you on the call whether your catalog and channels justify them.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="sec sec--warm" id="close">
+    <div class="wrap close-grid">
+      <div>
+        <span class="eyebrow">Work with us</span>
+        <h2>Send the brief.</h2>
+        <p class="lede">Tell us where you are selling now and where it hurts. Links, decks, a napkin idea. A principal replies within one business day. No sales sequence, no PDFs in your inbox.</p>
+        <a class="btn" href="mailto:hello@mtnhaus.co">start the conversation <span class="arr">→</span></a>
+        <div class="close-badges">
+          <span>Shopify Premier Partner</span>
+          <span>Klaviyo Elite</span>
+          <span>SOC-2 ready</span>
+        </div>
+      </div>
+      <div class="close-table">
+        <div><span>Response</span><span>&lt; 1 business day</span></div>
+        <div><span>Term</span><span>12 or 18 mo</span></div>
+        <div><span>Phase 01</span><span>8–14 weeks</span></div>
+        <div><span>Intro call</span><span>30 min, on Zoom</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="logo" href="/">MTN<small>HAUS</small></a>
+    <nav class="footer-links">
+      <a href="#">work</a>
+      <a href="#">services</a>
+      <a href="#">solutions</a>
+      <a href="#">migrowth</a>
+      <a href="#">about</a>
+      <a href="#">contact</a>
+    </nav>
+    <p class="mono-cap">© 2026 MTN Haus · Shopify, done properly.</p>
+  </div>
+</footer>
+
+</body>
+</html>
